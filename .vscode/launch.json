@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "🦺 Abrir Tablero Streamlit (Prototipo EPP)",
+      "name": "📹 Abrir Tablero en Tiempo Real (Streamlit)",
       "type": "debugpy",
       "request": "launch",
       "module": "streamlit",
@@ -12,6 +12,36 @@
       ],
       "console": "internalConsole",
       "justMyCode": false
+    },
+    {
+      "name": "🧠 Entrenar Modelo YOLO11 Local (Visual)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/oe2_train_model.py",
+      "args": [
+        "--dataset-yaml",
+        "${workspaceFolder}/data/processed/v1.0.0-public/dataset.yaml",
+        "--dataset-version",
+        "v1.0.0-public",
+        "--profile",
+        "baseline_yolo11n",
+        "--device",
+        "cpu",
+        "--epochs",
+        "12",
+        "--imgsz",
+        "416"
+      ],
+      "console": "internalConsole",
+      "justMyCode": true
+    },
+    {
+      "name": "📊 Ejecutar Evaluación Técnica OE3 (Test)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/oe3_evaluate_real_v1.py",
+      "console": "internalConsole",
+      "justMyCode": true
     },
     {
       "name": "⚡ Iniciar API REST FastAPI (Puerto 8000)",
@@ -27,14 +57,6 @@
       ],
       "console": "internalConsole",
       "justMyCode": false
-    },
-    {
-      "name": "🚀 Ejecutar Demo Integral (OE1 -> OE2 -> OE3)",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/scripts/run_full_demo.py",
-      "console": "internalConsole",
-      "justMyCode": true
     },
     {
       "name": "🧪 Ejecutar Pruebas Automatizadas (pytest)",

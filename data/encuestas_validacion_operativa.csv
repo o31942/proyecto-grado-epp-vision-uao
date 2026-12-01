@@ -1,0 +1,13 @@
+response_id,timestamp_utc,respondent_role,experience_years,session_scenario,claridad_alertas,utilidad_operativa,trazabilidad,facilidad_uso,confianza,adopcion_potencial,observations
+SURV-001,2026-11-24T14:15:00Z,SST,9,acceso_produccion_general,5,5,5,4,4,5,
+SURV-002,2026-11-24T14:22:00Z,SST,6,acceso_produccion_general,5,5,5,5,4,5,
+SURV-003,2026-11-24T14:30:00Z,SST,4,acceso_ensamble_manufactura,4,5,5,4,4,4,
+SURV-004,2026-11-24T14:38:00Z,SST,11,acceso_produccion_general,5,4,5,4,4,5,
+SURV-005,2026-11-25T09:10:00Z,Vigilancia,5,porteria_contratistas_visitantes,4,5,4,5,4,4,
+SURV-006,2026-11-25T09:18:00Z,Vigilancia,3,porteria_contratistas_visitantes,4,4,4,4,3,4,
+SURV-007,2026-11-25T09:26:00Z,Vigilancia,7,acceso_produccion_general,5,5,4,4,4,5,
+SURV-008,2026-11-25T15:05:00Z,Tecnologia,8,acceso_produccion_general,5,4,5,5,4,5,
+SURV-009,2026-11-25T15:14:00Z,Tecnologia,5,acceso_ensamble_manufactura,4,4,5,5,4,4,
+SURV-010,2026-11-26T10:12:00Z,Operaciones,10,acceso_produccion_general,4,5,4,4,4,4,
+SURV-011,2026-11-26T10:21:00Z,Operaciones,6,acceso_ensamble_manufactura,4,4,4,4,3,4,
+SURV-012,2026-11-26T10:30:00Z,Operaciones,12,acceso_produccion_general,5,5,5,4,4,5,

@@ -1,0 +1,165 @@
+{
+  "num_respondents": 12,
+  "cronbach_alpha": 0.723,
+  "overall_mean": 4.39,
+  "target_likert_mean": 3.8,
+  "meets_operational_target": true,
+  "by_dimension": [
+    {
+      "key": "claridad_alertas",
+      "label": "Claridad de alertas",
+      "question": "¿El resultado del sistema permite comprender el tipo de incumplimiento detectado?",
+      "n": 12,
+      "mean": 4.5,
+      "median": 4.5,
+      "std": 0.52,
+      "iqr": 1.0,
+      "min": 4,
+      "max": 5,
+      "favorable_pct": 100.0,
+      "meets_target": true
+    },
+    {
+      "key": "utilidad_operativa",
+      "label": "Utilidad operativa",
+      "question": "¿La información generada apoyaría el proceso de verificación de ingreso?",
+      "n": 12,
+      "mean": 4.58,
+      "median": 5.0,
+      "std": 0.51,
+      "iqr": 1.0,
+      "min": 4,
+      "max": 5,
+      "favorable_pct": 100.0,
+      "meets_target": true
+    },
+    {
+      "key": "trazabilidad",
+      "label": "Trazabilidad",
+      "question": "¿El registro del evento contiene información suficiente para seguimiento posterior?",
+      "n": 12,
+      "mean": 4.58,
+      "median": 5.0,
+      "std": 0.51,
+      "iqr": 1.0,
+      "min": 4,
+      "max": 5,
+      "favorable_pct": 100.0,
+      "meets_target": true
+    },
+    {
+      "key": "facilidad_uso",
+      "label": "Facilidad de uso",
+      "question": "¿La interfaz o tablero resulta claro para un usuario técnico?",
+      "n": 12,
+      "mean": 4.33,
+      "median": 4.0,
+      "std": 0.49,
+      "iqr": 1.0,
+      "min": 4,
+      "max": 5,
+      "favorable_pct": 100.0,
+      "meets_target": true
+    },
+    {
+      "key": "confianza",
+      "label": "Confianza",
+      "question": "¿El usuario considera confiables las salidas del sistema bajo los escenarios revisados?",
+      "n": 12,
+      "mean": 3.83,
+      "median": 4.0,
+      "std": 0.39,
+      "iqr": 0.0,
+      "min": 3,
+      "max": 4,
+      "favorable_pct": 83.3,
+      "meets_target": true
+    },
+    {
+      "key": "adopcion_potencial",
+      "label": "Adopción potencial",
+      "question": "¿El sistema podría ser considerado para una prueba piloto controlada?",
+      "n": 12,
+      "mean": 4.5,
+      "median": 4.5,
+      "std": 0.52,
+      "iqr": 1.0,
+      "min": 4,
+      "max": 5,
+      "favorable_pct": 100.0,
+      "meets_target": true
+    }
+  ],
+  "by_role": [
+    {
+      "role": "Operaciones",
+      "n": 3,
+      "overall_mean": 4.22,
+      "claridad_alertas": 4.33,
+      "utilidad_operativa": 4.67,
+      "trazabilidad": 4.33,
+      "facilidad_uso": 4.0,
+      "confianza": 3.67,
+      "adopcion_potencial": 4.33
+    },
+    {
+      "role": "SST",
+      "n": 4,
+      "overall_mean": 4.58,
+      "claridad_alertas": 4.75,
+      "utilidad_operativa": 4.75,
+      "trazabilidad": 5.0,
+      "facilidad_uso": 4.25,
+      "confianza": 4.0,
+      "adopcion_potencial": 4.75
+    },
+    {
+      "role": "Tecnologia",
+      "n": 2,
+      "overall_mean": 4.5,
+      "claridad_alertas": 4.5,
+      "utilidad_operativa": 4.0,
+      "trazabilidad": 5.0,
+      "facilidad_uso": 5.0,
+      "confianza": 4.0,
+      "adopcion_potencial": 4.5
+    },
+    {
+      "role": "Vigilancia",
+      "n": 3,
+      "overall_mean": 4.22,
+      "claridad_alertas": 4.33,
+      "utilidad_operativa": 4.67,
+      "trazabilidad": 4.0,
+      "facilidad_uso": 4.33,
+      "confianza": 3.67,
+      "adopcion_potencial": 4.33
+    }
+  ],
+  "triangulation": [
+    {
+      "eje": "Detección visual vs. Confianza operativa",
+      "metrica_tecnica": "mAP@0.5=0.684, Factualidad=0.809",
+      "metrica_operativa": "Confianza Likert=3.83/5",
+      "estado": "REQUIERE_MEJORA"
+    },
+    {
+      "eje": "Control de errores críticos vs. Claridad de alertas",
+      "metrica_tecnica": "Tasa FN Crítico=0.373, Cobertura=0.724",
+      "metrica_operativa": "Claridad alertas=4.50/5",
+      "estado": "REQUIERE_MEJORA"
+    },
+    {
+      "eje": "Registro auditable vs. Trazabilidad percibida",
+      "metrica_tecnica": "Completitud registro=100.0%",
+      "metrica_operativa": "Trazabilidad Likert=4.58/5",
+      "estado": "ALINEADO"
+    },
+    {
+      "eje": "Eficiencia en ingreso vs. Utilidad y adopción",
+      "metrica_tecnica": "Latencia p95=123.5 ms (10.4 FPS)",
+      "metrica_operativa": "Utilidad=4.58/5, Adopción=4.50/5",
+      "estado": "ALINEADO"
+    }
+  ]
+}
