@@ -69,14 +69,14 @@ class FaceAnonymizer:
     def _estimate_face_from_person(
         person_box: BoundingBox, preserve_helmet_top: bool = True
     ) -> BoundingBox:
-        """Estima la zona facial dentro de una caja `persona` preservando el casco."""
+        """Estima la zona facial dentro de una caja `persona` preservando el casco superior."""
         pw = person_box.width
         ph = person_box.height
-        # La zona facial suele ubicarse entre 12% y 28% de la altura total; el casco está arriba (<12%)
-        y1 = person_box.y1 + (0.12 if preserve_helmet_top else 0.04) * ph
-        y2 = person_box.y1 + 0.28 * ph
-        x1 = person_box.x1 + 0.25 * pw
-        x2 = person_box.x2 - 0.25 * pw
+        # La zona de ojos/rostro se ubica entre ~6% y ~20% de la altura total
+        y1 = person_box.y1 + (0.06 if preserve_helmet_top else 0.02) * ph
+        y2 = person_box.y1 + 0.21 * ph
+        x1 = person_box.x1 + 0.28 * pw
+        x2 = person_box.x2 - 0.28 * pw
         return BoundingBox(x1, y1, x2, y2)
 
     def _apply_mask_to_region(self, pil_img: Image.Image, box: BoundingBox) -> None:

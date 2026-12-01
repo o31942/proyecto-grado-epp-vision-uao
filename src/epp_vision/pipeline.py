@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from epp_vision.modeling.detector import BaseDetector
 from epp_vision.privacy.anonymizer import FaceAnonymizer
@@ -53,25 +53,43 @@ def render_annotated_frame(
     pil_img = Image.fromarray(image_rgb.astype(np.uint8)).copy()
     draw = ImageDraw.Draw(pil_img)
 
+    w, h = pil_img.size
+    box_w = max(2, min(6, w // 320))
+    font_size = max(13, min(32, w // 60))
+    small_font_size = max(11, min(24, w // 80))
+    try:
+        font = ImageFont.load_default(size=font_size)
+        small_font = ImageFont.load_default(size=small_font_size)
+    except TypeError:
+        font = ImageFont.load_default()
+        small_font = font
+
     # 1. Cajas de EPP detectados
     for det in detections:
         if det.class_name == "persona":
             continue
         col = EPP_COLORS.get(det.class_name, (80, 180, 240))
         b = det.bbox
-        draw.rectangle([b.x1, b.y1, b.x2, b.y2], outline=col, width=2)
-        draw.text((b.x1 + 2, max(0, b.y1 - 12)), f"{det.class_name} {det.confidence:.2f}", fill=col)
+        draw.rectangle([b.x1, b.y1, b.x2, b.y2], outline=col, width=max(2, box_w - 1))
+        lbl = f"{det.class_name} {det.confidence:.2f}"
+        tb = draw.textbbox((0, 0), lbl, font=small_font)
+        tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        ty = max(0, b.y1 - th - 4)
+        draw.rectangle([b.x1, ty, min(w, b.x1 + tw + 6), ty + th + 4], fill=(20, 20, 25))
+        draw.text((b.x1 + 3, ty + 1), lbl, fill=col, font=small_font)
 
     # 2. Cajas de Persona con estado del Motor de Reglas
     for res in compliance_results:
         col = STATUS_COLORS.get(res.compliance_status, (200, 200, 200))
         b = res.person_bbox
-        draw.rectangle([b.x1, b.y1, b.x2, b.y2], outline=col, width=3)
-        missing_txt = f" | Falta: {','.join(res.missing_ppe)}" if res.missing_ppe else ""
+        draw.rectangle([b.x1, b.y1, b.x2, b.y2], outline=col, width=box_w + 1)
+        missing_txt = f" | Falta: {', '.join(res.missing_ppe)}" if res.missing_ppe else ""
         banner = f"ID {res.person_id}: {res.compliance_status}{missing_txt}"
-        text_y = max(2, b.y1 - 16)
-        draw.rectangle([b.x1, text_y - 2, min(pil_img.width, b.x1 + len(banner) * 6.5 + 8), text_y + 13], fill=col)
-        draw.text((b.x1 + 4, text_y), banner, fill=(255, 255, 255))
+        tb = draw.textbbox((0, 0), banner, font=font)
+        tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        text_y = max(2, b.y1 - th - 8)
+        draw.rectangle([b.x1, text_y, min(w, b.x1 + tw + 12), text_y + th + 6], fill=col)
+        draw.text((b.x1 + 6, text_y + 2), banner, fill=(255, 255, 255), font=font)
 
     return np.array(pil_img)
 
