@@ -1,0 +1,48 @@
+{
+  "dataset_version": "v0.1.0-demo",
+  "created_at_utc": "2026-12-01T16:35:24.675894+00:00",
+  "schema_version": "1.0.0",
+  "classes": {
+    "0": "persona",
+    "1": "casco",
+    "2": "chaleco",
+    "3": "gafas",
+    "4": "guantes",
+    "5": "proteccion_auditiva"
+  },
+  "dataset_root": "C:\\Users\\odsanchez\\.gemini\\antigravity\\scratch\\proyecto-de-grado\\data\\demo\\processed_v0_1_demo",
+  "sources": [
+    "synthetic_demo_plant_entry_uao"
+  ],
+  "sha256_fingerprint": "0f3bf98b136e365b3ee12ee15219d52f59994f8844ff8b60b5d60d7e5bfb6db6",
+  "tracked_files": 108,
+  "split_image_counts": {
+    "train": 36,
+    "val": 9,
+    "test": 9
+  },
+  "quality_gate_passed": true,
+  "class_instance_counts": {
+    "persona": 109,
+    "casco": 77,
+    "chaleco": 89,
+    "gafas": 71,
+    "guantes": 52,
+    "proteccion_auditiva": 35
+  },
+  "class_image_counts": {
+    "persona": 54,
+    "casco": 49,
+    "chaleco": 51,
+    "gafas": 42,
+    "guantes": 35,
+    "proteccion_auditiva": 28
+  },
+  "imbalance_ratio": 2.1,
+  "split_hash_leakage_count": 0,
+  "split_group_leakage_count": 0,
+  "recommendations": [
+    "Objetos pequeños detectados ({'proteccion_auditiva': 12}). Considerar entrenamiento a mayor resolución (imgsz=800) para gafas y guantes."
+  ],
+  "notes": "Corrida de verificación integral de la arquitectura OE1 -> OE2 -> OE3."
+}

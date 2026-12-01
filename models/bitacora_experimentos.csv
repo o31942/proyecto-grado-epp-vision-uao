@@ -1,0 +1,2 @@
+experiment_id,timestamp_utc,model_arch,base_weights,dataset_version,imgsz,epochs,batch_size,lr0,seed,augment_profile,val_map50,val_map50_95,val_precision,val_recall,val_f1,critical_fn_rate,latency_p95_ms,onnx_exported,weights_sha256,status,notes
+EXP-000,2026-12-01T00:00:00Z,baseline_yolo11n,yolo11n.pt,v0.1.0-demo,640,50,16,0.01,42,industrial_default,,,,,,,false,,template,Fila de ejemplo - se llena automáticamente desde trainer.py

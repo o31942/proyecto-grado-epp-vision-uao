@@ -1,0 +1,62 @@
+# ==============================================================================
+# Configuración Experimental de Entrenamiento — Objetivo Específico 2 (Fase 2)
+# Variables independientes definidas en Sección 5.2 (Diseño Experimental)
+# ==============================================================================
+project_name: "epp-vision-uao"
+seed: 42
+deterministic: true
+
+# Familias/variantes candidatas para estudio comparativo (Baseline vs Candidatos)
+candidate_models:
+  - name: "baseline_yolo11n"
+    weights: "yolo11n.pt"
+    imgsz: 640
+    epochs: 50
+    batch: 16
+    lr0: 0.01
+    notes: "Modelo ligero base para evaluar menor latencia en CPU/borde."
+  - name: "candidate_yolo11s"
+    weights: "yolo11s.pt"
+    imgsz: 640
+    epochs: 80
+    batch: 16
+    lr0: 0.01
+    notes: "Balance entre precisión en objetos pequeños (gafas/guantes) y latencia."
+  - name: "candidate_yolo11m_hires"
+    weights: "yolo11m.pt"
+    imgsz: 800
+    epochs: 100
+    batch: 8
+    lr0: 0.008
+    notes: "Mayor resolución de entrada para mejorar recall en gafas, guantes y larga distancia."
+  - name: "benchmark_yolov8s"
+    weights: "yolov8s.pt"
+    imgsz: 640
+    epochs: 80
+    batch: 16
+    lr0: 0.01
+    notes: "Arquitectura de referencia en literatura reciente de EPP (comparación)."
+
+# Hiperparámetros de aumento de datos orientados a condiciones de ingreso a planta
+augmentations:
+  hsv_h: 0.015       # Variación leve de tono (no distorsionar color de chaleco/casco)
+  hsv_s: 0.5         # Cambios de saturación
+  hsv_v: 0.45        # Variación fuerte de brillo (turnos mañana/tarde/noche/contraluz)
+  degrees: 5.0       # Inclinación moderada de cámara fija
+  translate: 0.10
+  scale: 0.50        # Variabilidad de distancia a cámara
+  fliplr: 0.50
+  mosaic: 0.80       # Mejora detección en escenas densas y objetos pequeños
+  mixup: 0.10        # Simulación parcial de oclusiones
+  close_mosaic: 15   # Desactivar mosaic en últimas épocas para precisión de localización
+
+training_defaults:
+  optimizer: "AdamW"
+  patience: 20
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  cos_lr: true
+  workers: 4
+  save_period: 10
+  export_onnx: true
+  onnx_opset: 12

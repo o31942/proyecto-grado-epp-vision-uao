@@ -1,0 +1,5 @@
+response_id,timestamp_utc,respondent_role,experience_years,session_scenario,claridad_alertas,utilidad_operativa,trazabilidad,facilidad_uso,confianza,adopcion_potencial,observations
+RESP-001,2026-12-01T15:00:00Z,SST,5,acceso_produccion_general,5,5,5,4,4,5,Ejemplo de registro - reemplazar con respuestas reales de sesión controlada
+RESP-002,2026-12-01T15:10:00Z,Vigilancia,3,acceso_produccion_general,4,5,4,4,4,4,Alertas claras; útil como apoyo visual en cambio de turno
+RESP-003,2026-12-01T15:20:00Z,Tecnologia,6,acceso_produccion_general,5,4,5,5,4,5,Buena trazabilidad en SQLite y exportación CSV; revisar latencia en CPU
+RESP-004,2026-12-01T15:30:00Z,Operaciones,8,acceso_ensamble_manufactura,4,4,4,4,4,4,Apropiado como apoyo preventivo manteniendo validación humana

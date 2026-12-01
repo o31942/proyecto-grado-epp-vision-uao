@@ -1,0 +1,123 @@
+# ==============================================================================
+# Reglas de Cumplimiento de EPP por Punto de Acceso — Motor de Reglas (OE2)
+# Referencia: Anexo C y Sección 4.1 (Marco Institucional - Fanalca / Planta)
+# ==============================================================================
+rules_version: "1.0.0"
+
+# Parámetros globales de asociación espacial EPP <-> Persona
+spatial_association:
+  # Fracción del área del EPP que debe intersectar con la zona anatómica de la persona (IoA)
+  min_ioa_threshold: 0.25
+  # Expansión horizontal relativa del bounding box de persona para guantes/brazos
+  hands_horizontal_margin: 0.18
+  # Zonas anatómicas normalizadas respecto a [y1, y2] de la caja de 'persona'
+  anatomical_zones:
+    head:
+      y_min: -0.15
+      y_max: 0.35
+      x_margin: 0.10
+    face:
+      y_min: 0.02
+      y_max: 0.38
+      x_margin: 0.08
+    ears_neck:
+      y_min: 0.05
+      y_max: 0.45
+      x_margin: 0.12
+    torso:
+      y_min: 0.18
+      y_max: 0.75
+      x_margin: 0.08
+    hands:
+      y_min: 0.25
+      y_max: 1.00
+      x_margin: 0.18
+
+# Umbrales de confianza y banda de revisión humana (mitigación de FN críticos y FP)
+confidence_policy:
+  person_min_conf: 0.40
+  # Umbral mínimo para confirmar presencia de EPP (calibrable en validación - OE2)
+  epp_confirm_conf:
+    casco: 0.45
+    chaleco: 0.45
+    gafas: 0.35
+    guantes: 0.35
+    proteccion_auditiva: 0.35
+  # Si la confianza cae en [review_min_conf, confirm_conf), se marca REVISION_HUMANA
+  epp_review_min_conf:
+    casco: 0.25
+    chaleco: 0.25
+    gafas: 0.20
+    guantes: 0.20
+    proteccion_auditiva: 0.20
+
+# Estabilización temporal para flujos de video (reduce falsas alertas por oclusión de 1 frame)
+temporal_policy:
+  enabled: true
+  min_consecutive_noncompliant_frames: 3
+  tracker_iou_threshold: 0.30
+  tracker_max_age_frames: 15
+
+# Políticas de privacidad y retención de evidencias (Sección 3.2 y Anexo B)
+privacy_policy:
+  anonymize_faces_on_evidence: true
+  save_evidence_only_on_noncompliance: true
+  evidence_retention_days: 15
+  block_access_automatically: false  # EXCLUSIÓN EXPLÍCITA DEL ANTEPROYECTO (p. 13)
+  require_human_validation: true
+
+# Configuración específica por punto de acceso de planta industrial
+access_points:
+  acceso_produccion_general:
+    display_name: "Acceso Planta — Producción General"
+    description: "Ingreso principal a áreas productivas con riesgo mecánico y tránsito interno."
+    required_ppe:
+      - "casco"
+      - "chaleco"
+      - "gafas"
+    optional_ppe:
+      - "guantes"
+      - "proteccion_auditiva"
+    critical_ppe:
+      - "casco"
+      - "gafas"
+
+  acceso_ensamble_manufactura:
+    display_name: "Acceso Planta — Ensamble y Manufactura"
+    description: "Zona de ensamble industrial con manipulación de piezas y herramientas."
+    required_ppe:
+      - "casco"
+      - "chaleco"
+      - "gafas"
+      - "guantes"
+    optional_ppe:
+      - "proteccion_auditiva"
+    critical_ppe:
+      - "casco"
+      - "gafas"
+      - "guantes"
+
+  acceso_alto_ruido:
+    display_name: "Acceso Planta — Zona de Alto Ruido / Prensas"
+    description: "Área operativa con exposición a ruido industrial y riesgo de impacto."
+    required_ppe:
+      - "casco"
+      - "chaleco"
+      - "gafas"
+      - "proteccion_auditiva"
+    optional_ppe:
+      - "guantes"
+    critical_ppe:
+      - "casco"
+      - "proteccion_auditiva"
+
+  porteria_contratistas_visitantes:
+    display_name: "Portería — Contratistas y Visitantes"
+    description: "Control preventivo inicial en zona perimetral y corredores peatonales."
+    required_ppe:
+      - "casco"
+      - "chaleco"
+    optional_ppe:
+      - "gafas"
+    critical_ppe:
+      - "casco"

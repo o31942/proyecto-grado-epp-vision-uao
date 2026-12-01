@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epp-vision"
+version = "0.1.0"
+description = "Sistema de visión por computador basado en aprendizaje profundo para la detección de elementos de protección personal (EPP) en el ingreso a una planta industrial — Proyecto de Grado Maestría IA y Ciencia de Datos (UAO)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Omar David Sanchez Jimenez", email = "omar_dav.sanchez@uao.edu.co" }
+]
+keywords = [
+    "computer-vision",
+    "ppe-detection",
+    "deep-learning",
+    "yolo",
+    "industrial-safety",
+    "traceability",
+    "video-analytics"
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "pyyaml>=6.0.1",
+    "pillow>=10.0.0",
+    "matplotlib>=3.8.0",
+    "pydantic>=2.5.0",
+]
+
+[project.optional-dependencies]
+vision = [
+    "opencv-python-headless>=4.9.0",
+    "ultralytics>=8.3.0",
+    "onnxruntime>=1.17.0",
+]
+app = [
+    "streamlit>=1.35.0",
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.4.0",
+    "httpx>=0.27.0",
+]
+all = [
+    "epp-vision[vision,app,dev]",
+]
+
+[project.scripts]
+epp-audit = "epp_vision.cli:cmd_audit"
+epp-split = "epp_vision.cli:cmd_split"
+epp-infer = "epp_vision.cli:cmd_infer"
+epp-eval = "epp_vision.cli:cmd_eval"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

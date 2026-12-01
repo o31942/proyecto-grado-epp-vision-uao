@@ -1,0 +1,128 @@
+# ==============================================================================
+# Matriz Canónica de Clases Visuales — Anexo C del Anteproyecto
+# Proyecto: Detección automática de EPP en ingreso a planta industrial (UAO)
+# ==============================================================================
+version: "1.0.0"
+
+classes:
+  0:
+    name: "persona"
+    display_name: "Persona"
+    category: "sujeto"
+    required_for_association: true
+    optional_class: false
+    description: "Individuo detectado en el ingreso a planta. Permite asignar EPP a cada sujeto."
+    anatomical_zone: "full_body"
+    min_recommended_bbox_px: 32
+  1:
+    name: "casco"
+    display_name: "Casco"
+    category: "epp"
+    required_for_association: false
+    optional_class: false
+    description: "Elemento de protección para cabeza. Presente y ubicado sobre la cabeza de la persona."
+    anatomical_zone: "head"
+    min_recommended_bbox_px: 16
+  2:
+    name: "chaleco"
+    display_name: "Chaleco"
+    category: "epp"
+    required_for_association: false
+    optional_class: false
+    description: "Prenda de alta visibilidad. Presente en torso cuando sea requerido por el punto de acceso."
+    anatomical_zone: "torso"
+    min_recommended_bbox_px: 20
+  3:
+    name: "gafas"
+    display_name: "Gafas"
+    category: "epp"
+    required_for_association: false
+    optional_class: false
+    description: "Protección ocular. Presente y ubicada en zona facial cuando sea requerida."
+    anatomical_zone: "face"
+    min_recommended_bbox_px: 10
+  4:
+    name: "guantes"
+    display_name: "Guantes"
+    category: "epp"
+    required_for_association: false
+    optional_class: false
+    description: "Protección de manos. Presente cuando la regla de ingreso lo exija."
+    anatomical_zone: "hands"
+    min_recommended_bbox_px: 10
+  5:
+    name: "proteccion_auditiva"
+    display_name: "Protección auditiva"
+    category: "epp"
+    required_for_association: false
+    optional_class: true
+    description: "Elemento para control de exposición a ruido (orejeras/tapones). Clase opcional según disponibilidad de datos."
+    anatomical_zone: "ears_neck"
+    min_recommended_bbox_px: 10
+
+# Mapeo de sinónimos desde datasets públicos (SHWD, Pictor-v3, Construction-PPE, Roboflow, Kaggle)
+# hacia la taxonomía canónica. Clases mapeadas a null se descartan explícitamente (e.g. clases negativas
+# como 'no_hardhat', ya que el incumplimiento se determina mediante el Motor de Reglas por persona).
+public_source_mappings:
+  # Persona
+  person: "persona"
+  persona: "persona"
+  worker: "persona"
+  human: "persona"
+  pedestrian: "persona"
+
+  # Casco
+  helmet: "casco"
+  hardhat: "casco"
+  hard_hat: "casco"
+  hard-hat: "casco"
+  safety_helmet: "casco"
+  safety-helmet: "casco"
+  hat: "casco"
+  casco: "casco"
+
+  # Chaleco
+  vest: "chaleco"
+  safety_vest: "chaleco"
+  safety-vest: "chaleco"
+  high_vis_vest: "chaleco"
+  reflective_vest: "chaleco"
+  chaleco: "chaleco"
+
+  # Gafas
+  glasses: "gafas"
+  safety_glasses: "gafas"
+  safety-glasses: "gafas"
+  goggles: "gafas"
+  eyewear: "gafas"
+  gafas: "gafas"
+
+  # Guantes
+  gloves: "guantes"
+  glove: "guantes"
+  safety_gloves: "guantes"
+  safety-gloves: "guantes"
+  guantes: "guantes"
+
+  # Protección auditiva
+  earmuffs: "proteccion_auditiva"
+  ear_muffs: "proteccion_auditiva"
+  earplugs: "proteccion_auditiva"
+  ear_protection: "proteccion_auditiva"
+  hearing_protection: "proteccion_auditiva"
+  proteccion_auditiva: "proteccion_auditiva"
+
+  # Clases negativas / auxiliares excluidas de la detección directa de objetos positivos
+  no_helmet: null
+  no-helmet: null
+  no_hardhat: null
+  no-hardhat: null
+  no_vest: null
+  no-vest: null
+  no_goggles: null
+  no_gloves: null
+  head: null
+  mask: null
+  no_mask: null
+  boots: null
+  safety_boots: null
