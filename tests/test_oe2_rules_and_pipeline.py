@@ -62,8 +62,8 @@ def test_compliance_engine_human_review_band() -> None:
         Detection(0, "persona", 0.95, BoundingBox(50, 60, 170, 360)),
         Detection(1, "casco", 0.90, BoundingBox(75, 55, 145, 110)),
         Detection(2, "chaleco", 0.88, BoundingBox(68, 150, 152, 265)),
-        # Gafas en banda incierta [0.20, 0.35) -> REVISION_HUMANA
-        Detection(3, "gafas", 0.27, BoundingBox(85, 105, 135, 128)),
+        # Gafas en banda incierta [0.18, 0.25) -> REVISION_HUMANA
+        Detection(3, "gafas", 0.22, BoundingBox(85, 105, 135, 128)),
     ]
     res = engine.evaluate(dets, access_point="acceso_produccion_general")[0]
     assert res.compliance_status == "REVISION_HUMANA"

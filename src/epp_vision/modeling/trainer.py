@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -75,6 +76,8 @@ def train_yolo_experiment(
     log_csv_path: Path | None = None,
 ) -> dict[str, Any]:
     """Entrena un modelo YOLO reproducible usando configs/train_config.yaml y registra auditoría."""
+    os.environ.setdefault("YOLO_CONFIG_DIR", str(PROJECT_ROOT / "models" / ".ultralytics"))
+    os.environ.setdefault("YOLO_OFFLINE", "1")
     try:
         from ultralytics import YOLO
     except ImportError as exc:
@@ -104,7 +107,9 @@ def train_yolo_experiment(
     lr0 = float(profile["lr0"])
     seed = int(cfg.get("seed", 42))
 
-    model = YOLO(profile["weights"])
+    local_weights = PROJECT_ROOT / "models" / "weights" / profile["weights"]
+    weights_source = str(local_weights) if local_weights.exists() else profile["weights"]
+    model = YOLO(weights_source)
     results = model.train(
         data=str(dataset_yaml),
         project=str(runs_dir),
@@ -121,7 +126,7 @@ def train_yolo_experiment(
         weight_decay=float(defaults.get("weight_decay", 0.0005)),
         warmup_epochs=float(defaults.get("warmup_epochs", 3.0)),
         cos_lr=bool(defaults.get("cos_lr", True)),
-        workers=int(defaults.get("workers", 4)),
+        workers=0 if (os.name == "nt" and str(device).lower() == "cpu") else int(defaults.get("workers", 4)),
         hsv_h=float(aug.get("hsv_h", 0.015)),
         hsv_s=float(aug.get("hsv_s", 0.5)),
         hsv_v=float(aug.get("hsv_v", 0.45)),
@@ -131,7 +136,7 @@ def train_yolo_experiment(
         fliplr=float(aug.get("fliplr", 0.5)),
         mosaic=float(aug.get("mosaic", 0.8)),
         mixup=float(aug.get("mixup", 0.1)),
-        close_mosaic=int(aug.get("close_mosaic", 15)),
+        close_mosaic=min(int(aug.get("close_mosaic", 15)), max(3, epochs // 3)),
     )
 
     save_dir = Path(results.save_dir)

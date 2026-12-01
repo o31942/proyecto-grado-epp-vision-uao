@@ -27,14 +27,17 @@ DB_PATH = PROJECT_ROOT / "data" / "events" / "epp_events.db"
 EVIDENCE_DIR = PROJECT_ROOT / "data" / "events" / "evidence"
 WEIGHTS_DIR = PROJECT_ROOT / "models" / "weights"
 DEMO_DIR = PROJECT_ROOT / "data" / "demo" / "raw_synth"
+REAL_TEST_DIR = PROJECT_ROOT / "data" / "processed" / "v1.0.0-public" / "images" / "test"
 
 
 def _discover_weights() -> list[Path]:
     if not WEIGHTS_DIR.exists():
         return []
-    return sorted(
+    # Priorizar pesos entrenados de EPP (`best.pt`, `best.onnx`) sobre pesos base COCO (`yolo11n.pt`)
+    found = [
         p for p in WEIGHTS_DIR.iterdir() if p.is_file() and p.suffix.lower() in {".pt", ".onnx"}
-    )
+    ]
+    return sorted(found, key=lambda p: (0 if p.stem == "best" else 1, p.name))
 
 
 @st.cache_resource
@@ -49,7 +52,7 @@ def _load_event_store() -> TraceabilityEventStore:
 
 def _build_detector(mode: str, weights_path: Path | None, conf_min: float):
     if mode == "Modelo YOLO entrenado (.pt/.onnx)" and weights_path is not None:
-        return UltralyticsYOLODetector(weights_path=weights_path, conf=conf_min)
+        return UltralyticsYOLODetector(weights_path=weights_path, conf=conf_min, imgsz=416)
     labels_dir = DEMO_DIR / "labels" if (DEMO_DIR / "labels").exists() else None
     return SimulatedDemoDetector(labels_dir=labels_dir, model_version="demo-heuristico-v0.1")
 
@@ -113,9 +116,9 @@ def main() -> None:
 
         st.divider()
         st.subheader("🎯 Umbrales y Privacidad")
-        conf_casco = st.slider("Umbral casco", 0.15, 0.90, 0.45, 0.05)
-        conf_chaleco = st.slider("Umbral chaleco", 0.15, 0.90, 0.45, 0.05)
-        conf_gafas = st.slider("Umbral gafas", 0.15, 0.90, 0.35, 0.05)
+        conf_casco = st.slider("Umbral casco", 0.15, 0.90, 0.35, 0.05)
+        conf_chaleco = st.slider("Umbral chaleco", 0.15, 0.90, 0.40, 0.05)
+        conf_gafas = st.slider("Umbral gafas", 0.15, 0.90, 0.25, 0.05)
         conf_guantes = st.slider("Umbral guantes", 0.15, 0.90, 0.35, 0.05)
         anonymize = st.checkbox("Anonimizar rostros (Privacidad por Diseño)", value=True)
         save_ev = st.checkbox("Guardar evidencia anonimizada solo ante alerta", value=True)
@@ -147,9 +150,17 @@ def main() -> None:
     # ------------------------------------------------------------------
     with tab1:
         st.subheader("Evaluación de Fotograma o Escena de Ingreso")
+        source_options = [
+            "Cargar imagen local (.jpg/.png)",
+            "Usar escena sintética de demostración",
+            "Procesar video corto (.mp4)",
+        ]
+        if REAL_TEST_DIR.exists():
+            source_options.insert(0, "Imagen real de prueba (v1.0.0-public)")
+
         source_opt = st.radio(
             "Fuente de entrada",
-            ["Cargar imagen local (.jpg/.png)", "Usar escena sintética de demostración", "Procesar video corto (.mp4)"],
+            source_options,
             horizontal=True,
         )
 
@@ -159,13 +170,24 @@ def main() -> None:
             rule_engine=rule_engine,
             event_store=store,
             evidence_dir=EVIDENCE_DIR,
-            dataset_version="v1.0.0-poc",
+            dataset_version="v1.0.0-public",
         )
 
         img_rgb: np.ndarray | None = None
         img_id: str | None = None
 
-        if source_opt == "Cargar imagen local (.jpg/.png)":
+        if source_opt == "Imagen real de prueba (v1.0.0-public)":
+            real_imgs = sorted(REAL_TEST_DIR.glob("*.jpg"))[:30]
+            chosen_real = st.selectbox(
+                "Selecciona una imagen real del conjunto test (no vista en entrenamiento)",
+                real_imgs,
+                format_func=lambda p: p.name,
+            )
+            if chosen_real is not None:
+                img_rgb = np.array(Image.open(chosen_real).convert("RGB"))
+                img_id = chosen_real.stem
+
+        elif source_opt == "Cargar imagen local (.jpg/.png)":
             uploaded = st.file_uploader("Sube una imagen de ingreso a planta", type=["jpg", "jpeg", "png"])
             if uploaded is not None:
                 pil = Image.open(uploaded).convert("RGB")

@@ -33,21 +33,21 @@ spatial_association:
       y_max: 1.00
       x_margin: 0.18
 
-# Umbrales de confianza y banda de revisión humana (mitigación de FN críticos y FP)
+# Umbrales de confianza y banda de revisión humana (calibrados en val v1.0.0-public)
 confidence_policy:
-  person_min_conf: 0.40
-  # Umbral mínimo para confirmar presencia de EPP (calibrable en validación - OE2)
+  person_min_conf: 0.30
+  # Umbral mínimo para confirmar presencia de EPP (calibrado sobre val - OE2)
   epp_confirm_conf:
-    casco: 0.45
-    chaleco: 0.45
-    gafas: 0.35
+    casco: 0.35
+    chaleco: 0.40
+    gafas: 0.25
     guantes: 0.35
     proteccion_auditiva: 0.35
   # Si la confianza cae en [review_min_conf, confirm_conf), se marca REVISION_HUMANA
   epp_review_min_conf:
-    casco: 0.25
-    chaleco: 0.25
-    gafas: 0.20
+    casco: 0.20
+    chaleco: 0.22
+    gafas: 0.18
     guantes: 0.20
     proteccion_auditiva: 0.20
 

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import os
 import random
 from abc import ABC, abstractmethod
 from pathlib import Path
 
 import numpy as np
 
+from epp_vision.config import PROJECT_ROOT
 from epp_vision.data.schema import ClassSchema, parse_yolo_label_file
 from epp_vision.types import BoundingBox, Detection
 
@@ -35,6 +37,7 @@ class UltralyticsYOLODetector(BaseDetector):
         device: str = "cpu",
         schema: ClassSchema | None = None,
     ) -> None:
+        os.environ.setdefault("YOLO_CONFIG_DIR", str(PROJECT_ROOT / "models" / ".ultralytics"))
         try:
             from ultralytics import YOLO
         except ImportError as exc:

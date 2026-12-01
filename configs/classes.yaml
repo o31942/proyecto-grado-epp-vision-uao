@@ -120,7 +120,10 @@ public_source_mappings:
   no_vest: null
   no-vest: null
   no_goggles: null
+  no_goggle: null
   no_gloves: null
+  no_boots: null
+  forklift: null
   head: null
   mask: null
   no_mask: null

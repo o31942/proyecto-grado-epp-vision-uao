@@ -71,6 +71,7 @@ models/weights/*.engine
 models/weights/*.pth
 models/runs/*
 !models/runs/.gitkeep
+models/.ultralytics/
 
 # Salidas temporales y reportes generados en ejecución local
 reports/generated/*

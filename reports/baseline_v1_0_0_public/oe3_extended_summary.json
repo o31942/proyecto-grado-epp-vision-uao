@@ -1,0 +1,48 @@
+{
+  "experiment_id": "EXP-20261201-171003-baseline_yolo11n",
+  "calibrated_conf_val": {
+    "casco": 0.35,
+    "chaleco": 0.4,
+    "gafas": 0.25,
+    "guantes": 0.35
+  },
+  "porteria_compliance_metrics": {
+    "compliance_coverage": 0.7241,
+    "error_tiers": {
+      "critical_fn_count": 91,
+      "missed_person_critical_fn": 76,
+      "operational_fp_count": 36,
+      "low_criticality_count": 70
+    },
+    "rates": {
+      "critical_fn_rate": 0.5084,
+      "operational_fp_rate": 0.1818,
+      "noncompliance_precision": 0.7097,
+      "noncompliance_recall": 0.4916,
+      "noncompliance_f1": 0.5809,
+      "weighted_risk_score_per_person": 1.443
+    }
+  },
+  "pytorch_cpu_latency": {
+    "count": 147,
+    "mean_ms": 95.726,
+    "std_ms": 22.789,
+    "min_ms": 63.57,
+    "p50_ms": 92.835,
+    "p95_ms": 123.515,
+    "p99_ms": 152.18,
+    "max_ms": 301.141,
+    "estimated_fps": 10.45
+  },
+  "onnx_cpu_latency": {
+    "count": 30,
+    "mean_ms": 128.88,
+    "std_ms": 155.239,
+    "min_ms": 53.525,
+    "p50_ms": 94.462,
+    "p95_ms": 193.58,
+    "p99_ms": 718.52,
+    "max_ms": 921.972,
+    "estimated_fps": 7.76
+  }
+}

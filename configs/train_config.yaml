@@ -13,28 +13,28 @@ candidate_models:
     imgsz: 640
     epochs: 50
     batch: 16
-    lr0: 0.01
-    notes: "Modelo ligero base para evaluar menor latencia en CPU/borde."
+    lr0: 0.0012
+    notes: "Modelo ligero base para evaluar menor latencia en CPU/borde (AdamW fine-tuning)."
   - name: "candidate_yolo11s"
     weights: "yolo11s.pt"
     imgsz: 640
     epochs: 80
     batch: 16
-    lr0: 0.01
+    lr0: 0.0010
     notes: "Balance entre precisión en objetos pequeños (gafas/guantes) y latencia."
   - name: "candidate_yolo11m_hires"
     weights: "yolo11m.pt"
     imgsz: 800
     epochs: 100
     batch: 8
-    lr0: 0.008
+    lr0: 0.0008
     notes: "Mayor resolución de entrada para mejorar recall en gafas, guantes y larga distancia."
   - name: "benchmark_yolov8s"
     weights: "yolov8s.pt"
     imgsz: 640
     epochs: 80
     batch: 16
-    lr0: 0.01
+    lr0: 0.0010
     notes: "Arquitectura de referencia en literatura reciente de EPP (comparación)."
 
 # Hiperparámetros de aumento de datos orientados a condiciones de ingreso a planta
