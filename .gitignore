@@ -27,7 +27,9 @@ ENV/
 env/
 
 # IDE & OS
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
 .idea/
 .DS_Store
 Thumbs.db

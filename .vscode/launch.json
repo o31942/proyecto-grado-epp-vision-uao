@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🦺 Abrir Tablero Streamlit (Prototipo EPP)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": [
+        "run",
+        "src/epp_vision/app/dashboard.py"
+      ],
+      "console": "internalConsole",
+      "justMyCode": false
+    },
+    {
+      "name": "⚡ Iniciar API REST FastAPI (Puerto 8000)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "epp_vision.app.api:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
+      ],
+      "console": "internalConsole",
+      "justMyCode": false
+    },
+    {
+      "name": "🚀 Ejecutar Demo Integral (OE1 -> OE2 -> OE3)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/run_full_demo.py",
+      "console": "internalConsole",
+      "justMyCode": true
+    },
+    {
+      "name": "🧪 Ejecutar Pruebas Automatizadas (pytest)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "tests",
+        "-v"
+      ],
+      "console": "internalConsole",
+      "justMyCode": false
+    }
+  ]
+}
